@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DompetKu — Pengurusan Kewangan Peribadi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Desktop / Drawer Mobile -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">DompetKu</div>
+            <div class="brand-sub">Kewangan Peribadi</div>
+          </div>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Tutup menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Papan Pemuka</span>
+        </button>
+        <button class="nav-item" data-view="transactions">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+          <span>Transaksi</span>
+        </button>
+        <button class="nav-item" data-view="budgets">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Bajet Bulanan</span>
+        </button>
+        <button class="nav-item" data-view="goals">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg>
+          <span>Matlamat Simpanan</span>
+        </button>
+        <button class="nav-item" data-view="accounts">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+          <span>Akaun &amp; Dompet</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="net-worth-mini">
+          <span class="mini-label">Jumlah Baki Akaun</span>
+          <strong class="mini-value tabular" id="sidebarNetBalance">RM 0.00</strong>
+        </div>
+        <div class="sidebar-actions">
+          <button class="btn-ghost btn-sm" id="themeToggleBtn" title="Tukar tema gelap/terang">
+            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span id="themeLabel">Mod Gelap</span>
+          </button>
+          <button class="btn-ghost btn-sm" id="openSettingsBtn" title="Tetapan &amp; Sandaran Data">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Tetapan</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Buka menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Papan Pemuka</h1>
+            <p class="page-subtitle" id="pageSubtitle">Gambaran keseluruhan aliran tunai dan kesihatan kewangan anda</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="month-picker" id="monthPicker" aria-label="Pemilih bulan">
+            <button class="icon-btn-sm" id="prevMonthBtn" title="Bulan sebelumnya" aria-label="Bulan sebelumnya">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="month-label" id="currentMonthLabel">Disember 2026</span>
+            <button class="icon-btn-sm" id="nextMonthBtn" title="Bulan seterusnya" aria-label="Bulan seterusnya">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+          <button class="btn-primary" id="quickAddTxBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <span>Tambah Transaksi</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Sample data notice banner -->
+      <div class="sample-banner" id="sampleBanner" hidden>
+        <div class="sample-banner-text">
+          <span class="badge-pill">Data Contoh</span>
+          <span>Anda sedang melihat data contoh untuk pratonton. Rekod anda disimpan secara automatik di pelayar ini.</span>
+        </div>
+        <button class="btn-outline btn-sm" id="clearSampleBtn">Mulakan Rekod Kosong</button>
+      </div>
+
+      <!-- VIEW: DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="kpi-grid">
+          <article class="kpi-card kpi-net">
+            <div class="kpi-head">
+              <span class="kpi-title">Aliran Tunai Bersih</span>
+              <span class="kpi-icon kpi-icon-emerald">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value tabular" id="kpiNetFlow">RM 0.00</div>
+            <div class="kpi-foot" id="kpiNetNote">Pendapatan tolak perbelanjaan bulan ini</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-title">Pendapatan Bulan Ini</span>
+              <span class="kpi-icon kpi-icon-income">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m17 7-10 10"/><path d="M17 17V7H7"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value tabular text-income" id="kpiIncome">RM 0.00</div>
+            <div class="kpi-foot" id="kpiIncomeDelta">—</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-title">Perbelanjaan Bulan Ini</span>
+              <span class="kpi-icon kpi-icon-expense">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 7 10 10"/><path d="M17 7v10H7"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value tabular text-expense" id="kpiExpense">RM 0.00</div>
+            <div class="kpi-foot" id="kpiExpenseDelta">—</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-title">Kadar Simpanan</span>
+              <span class="kpi-icon kpi-icon-amber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value tabular" id="kpiSavingsRate">0%</div>
+            <div class="kpi-foot" id="kpiSavingsNote">Sasaran sihat: 20% ke atas</div>
+          </article>
+        </div>
+
+        <div class="dashboard-charts-grid">
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Trend Aliran Tunai (6 Bulan)</h2>
+                <p class="card-sub">Perbandingan pendapatan &amp; perbelanjaan bulanan</p>
+              </div>
+              <div class="chart-legend-inline">
+                <span class="legend-dot"><i style="background: var(--income)"></i>Pendapatan</span>
+                <span class="legend-dot"><i style="background: var(--expense)"></i>Perbelanjaan</span>
+              </div>
+            </div>
+            <div class="chart-wrap" id="cashflowChartWrap"></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Pecahan Perbelanjaan</h2>
+                <p class="card-sub">Mengikut kategori bulan terpilih</p>
+              </div>
+            </div>
+            <div class="donut-layout" id="categoryDonutWrap"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-bottom-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Transaksi Terkini</h2>
+                <p class="card-sub">Aktiviti kewangan bulan terpilih</p>
+              </div>
+              <button class="btn-link" data-goto="transactions">Lihat Semua &rarr;</button>
+            </div>
+            <div class="tx-list" id="recentTxList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Status Bajet Utama</h2>
+                <p class="card-sub">Pantauan had perbelanjaan kategori</p>
+              </div>
+              <button class="btn-link" data-goto="budgets">Urus Bajet &rarr;</button>
+            </div>
+            <div class="budget-mini-list" id="dashboardBudgetList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: TRANSACTIONS -->
+      <section class="view" id="view-transactions">
+        <div class="card">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="txSearchInput" placeholder="Cari catatan, kategori atau jumlah..." />
+            </div>
+            <div class="filter-group">
+              <select id="txTypeFilter" aria-label="Tapis jenis">
+                <option value="all">Semua Jenis</option>
+                <option value="income">Pendapatan Sahaja</option>
+                <option value="expense">Perbelanjaan Sahaja</option>
+              </select>
+              <select id="txCategoryFilter" aria-label="Tapis kategori">
+                <option value="all">Semua Kategori</option>
+              </select>
+              <select id="txAccountFilter" aria-label="Tapis akaun">
+                <option value="all">Semua Akaun</option>
+              </select>
+              <button class="btn-outline" id="exportCsvBtn" title="Muat turun jadual ke CSV">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                <span>Eksport CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tx-summary-strip" id="txSummaryStrip"></div>
+
+          <div class="table-responsive">
+            <table class="data-table" id="txTable">
+              <thead>
+                <tr>
+                  <th>Tarikh</th>
+                  <th>Catatan &amp; Kategori</th>
+                  <th>Akaun</th>
+                  <th class="text-right">Jumlah</th>
+                  <th class="text-right">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="txTableBody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="txEmptyState" hidden>
+            <div class="empty-icon">🧾</div>
+            <h3>Tiada transaksi ditemui</h3>
+            <p>Cuba tukar penapis carian atau tambah transaksi baharu untuk bulan ini.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: BUDGETS -->
+      <section class="view" id="view-budgets">
+        <div class="section-top-bar">
+          <div>
+            <h2 class="section-heading">Had Perbelanjaan Bulanan</h2>
+            <p class="section-desc">Tetapkan had bajet bagi setiap kategori supaya perbelanjaan sentiasa terkawal.</p>
+          </div>
+          <button class="btn-primary" id="addBudgetBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <span>Tetap Bajet Kategori</span>
+          </button>
+        </div>
+
+        <div class="budget-overview-card card" id="budgetOverviewCard"></div>
+        <div class="cards-grid" id="budgetsGrid"></div>
+      </section>
+
+      <!-- VIEW: GOALS -->
+      <section class="view" id="view-goals">
+        <div class="section-top-bar">
+          <div>
+            <h2 class="section-heading">Tabung &amp; Matlamat Simpanan</h2>
+            <p class="section-desc">Pantau kemajuan dana kecemasan, percutian, atau impian jangka panjang anda.</p>
+          </div>
+          <button class="btn-primary" id="addGoalBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <span>Tambah Matlamat</span>
+          </button>
+        </div>
+        <div class="cards-grid" id="goalsGrid"></div>
+      </section>
+
+      <!-- VIEW: ACCOUNTS -->
+      <section class="view" id="view-accounts">
+        <div class="section-top-bar">
+          <div>
+            <h2 class="section-heading">Akaun Bank, Tunai &amp; E-Dompet</h2>
+            <p class="section-desc">Baki dikira automatik daripada baki permulaan dan transaksi yang direkodkan.</p>
+          </div>
+          <button class="btn-primary" id="addAccountBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <span>Tambah Akaun</span>
+          </button>
+        </div>
+        <div class="cards-grid" id="accountsGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: TRANSACTION -->
+  <div class="modal-overlay" id="txModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+      <div class="modal-header">
+        <h3 id="txModalTitle">Tambah Transaksi</h3>
+        <button class="icon-btn" data-close-modal="txModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="txForm" class="modal-body">
+        <input type="hidden" id="txId" />
+        <div class="segmented-control" role="radiogroup" aria-label="Jenis transaksi">
+          <button type="button" class="seg-btn active" data-tx-type="expense">Perbelanjaan</button>
+          <button type="button" class="seg-btn" data-tx-type="income">Pendapatan</button>
+        </div>
+        <input type="hidden" id="txType" value="expense" />
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Jumlah (<span class="currency-code">RM</span>)</span>
+            <input type="number" id="txAmount" step="0.01" min="0.01" placeholder="0.00" required />
+          </label>
+          <label class="field">
+            <span>Tarikh</span>
+            <input type="date" id="txDate" required />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Kategori</span>
+            <select id="txCategory" required></select>
+          </label>
+          <label class="field">
+            <span>Akaun / Dompet</span>
+            <select id="txAccount" required></select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Catatan</span>
+          <input type="text" id="txNote" maxlength="80" placeholder="Contoh: Makan tengah hari, Gaji bulanan..." required />
+        </label>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" data-close-modal="txModal">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BUDGET -->
+  <div class="modal-overlay" id="budgetModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+      <div class="modal-header">
+        <h3 id="budgetModalTitle">Tetap Bajet Kategori</h3>
+        <button class="icon-btn" data-close-modal="budgetModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="budgetForm" class="modal-body">
+        <label class="field">
+          <span>Kategori Perbelanjaan</span>
+          <select id="budgetCategory" required></select>
+        </label>
+        <label class="field">
+          <span>Had Bulanan (<span class="currency-code">RM</span>)</span>
+          <input type="number" id="budgetLimit" step="10" min="1" placeholder="500.00" required />
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" data-close-modal="budgetModal">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Bajet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: GOAL -->
+  <div class="modal-overlay" id="goalModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="goalModalTitle">
+      <div class="modal-header">
+        <h3 id="goalModalTitle">Tambah Matlamat Simpanan</h3>
+        <button class="icon-btn" data-close-modal="goalModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="goalForm" class="modal-body">
+        <input type="hidden" id="goalId" />
+        <div class="form-row-2">
+          <label class="field">
+            <span>Nama Matlamat</span>
+            <input type="text" id="goalName" maxlength="40" placeholder="Contoh: Dana Kecemasan" required />
+          </label>
+          <label class="field">
+            <span>Ikon Emoji</span>
+            <select id="goalIcon">
+              <option value="🛡️">🛡️ Dana Kecemasan</option>
+              <option value="✈️">✈️ Percutian</option>
+              <option value="🏠">🏠 Rumah</option>
+              <option value="🚗">🚗 Kenderaan</option>
+              <option value="💻">💻 Gajet &amp; Kerja</option>
+              <option value="🎓">🎓 Pendidikan</option>
+              <option value="💍">💍 Perkahwinan</option>
+              <option value="📈">📈 Pelaburan</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field">
+            <span>Sasaran (<span class="currency-code">RM</span>)</span>
+            <input type="number" id="goalTarget" step="10" min="1" placeholder="10000" required />
+          </label>
+          <label class="field">
+            <span>Terkumpul Semasa (<span class="currency-code">RM</span>)</span>
+            <input type="number" id="goalSaved" step="0.01" min="0" placeholder="0" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>Tarikh Sasaran (Pilihan)</span>
+          <input type="date" id="goalDeadline" />
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" data-close-modal="goalModal">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Matlamat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: GOAL DEPOSIT -->
+  <div class="modal-overlay" id="depositModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="depositModalTitle">
+      <div class="modal-header">
+        <h3 id="depositModalTitle">Tambah Simpanan</h3>
+        <button class="icon-btn" data-close-modal="depositModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="depositForm" class="modal-body">
+        <input type="hidden" id="depositGoalId" />
+        <p class="modal-note" id="depositGoalLabel"></p>
+        <label class="field">
+          <span>Jumlah Tambahan (<span class="currency-code">RM</span>)</span>
+          <input type="number" id="depositAmount" step="0.01" min="0.01" placeholder="200.00" required />
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" data-close-modal="depositModal">Batal</button>
+          <button type="submit" class="btn-primary">Masukkan Simpanan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ACCOUNT -->
+  <div class="modal-overlay" id="accountModal" hidden>
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+      <div class="modal-header">
+        <h3 id="accountModalTitle">Tambah Akaun</h3>
+        <button class="icon-btn" data-close-modal="accountModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="accountForm" class="modal-body">
+        <input type="hidden" id="accountId" />
+        <label class="field">
+          <span>Nama Akaun</span>
+          <input type="text" id="accountName" maxlength="32" placeholder="Contoh: Maybank MAE" required />
+        </label>
+        <div class="form-row-2">
+          <label class="field">
+            <span>Jenis</span>
+            <select id="accountType">
+              <option value="Bank">Akaun Bank</option>
+              <option value="E-Dompet">E-Dompet</option>
+              <option value="Tunai">Tunai</option>
+              <option value="Simpanan">Simpanan / Pelaburan</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Baki Permulaan (<span class="currency-code">RM</span>)</span>
+            <input type="number" id="accountInitial" step="0.01" placeholder="0.00" required />
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-outline" data-close-modal="accountModal">Batal</button>
+          <button type="submit" class="btn-primary">Simpan Akaun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div class="modal-overlay" id="settingsModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <div class="modal-header">
+        <h3 id="settingsModalTitle">Tetapan &amp; Pengurusan Data</h3>
+        <button class="icon-btn" data-close-modal="settingsModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body settings-body">
+        <label class="field">
+          <span>Mata Wang Paparan</span>
+          <select id="currencySelect">
+            <option value="RM">Ringgit Malaysia (RM)</option>
+            <option value="SGD">Dolar Singapura (S$)</option>
+            <option value="USD">Dolar AS ($)</option>
+            <option value="IDR">Rupiah (Rp)</option>
+          </select>
+        </label>
+
+        <div class="settings-section">
+          <h4>Sandaran &amp; Pemulihan Data</h4>
+          <p class="settings-hint">Semua rekod anda disimpan secara peribadi di pelayar ini. Muat turun fail JSON sebagai salinan keselamatan.</p>
+          <div class="settings-btn-row">
+            <button type="button" class="btn-outline" id="exportJsonBtn">Muat Turun Sandaran (.json)</button>
+            <label class="btn-outline file-upload-btn">
+              <span>Muat Naik Sandaran (.json)</span>
+              <input type="file" id="importJsonInput" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section settings-danger">
+          <h4>Set Semula Data</h4>
+          <div class="settings-btn-row">
+            <button type="button" class="btn-outline" id="restoreSampleBtn">Muatkan Data Contoh</button>
+            <button type="button" class="btn-danger" id="wipeAllDataBtn">Padam Semua Data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Chart Tooltip -->
+  <div class="chart-tooltip" id="chartTooltip" hidden></div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script defer src="storage.js"></script>
+  <script defer src="charts.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
